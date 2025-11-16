@@ -240,7 +240,7 @@ static VALUE tdbqry_setorder(int argc, VALUE *argv, VALUE vself);
 static VALUE tdbqry_setlimit(int argc, VALUE *argv, VALUE vself);
 static VALUE tdbqry_search(VALUE vself);
 static VALUE tdbqry_searchout(VALUE vself);
-static VALUE tdbqry_proc(VALUE vself, VALUE vproc);
+static VALUE tdbqry_proc(VALUE vself);
 static VALUE tdbqry_hint(VALUE vself);
 static VALUE tdbqry_metasearch(int argc, VALUE *argv, VALUE vself);
 static VALUE tdbqry_kwic(int argc, VALUE *argv, VALUE vself);
@@ -3271,7 +3271,7 @@ static VALUE tdbqry_searchout(VALUE vself){
 }
 
 
-static VALUE tdbqry_proc(VALUE vself, VALUE vproc){
+static VALUE tdbqry_proc(VALUE vself){
   VALUE vqry;
   TDBQRY *qry;
   if(!rb_block_given_p()) rb_raise(rb_eArgError, "no block given");
